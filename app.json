@@ -1,0 +1,38 @@
+{
+  "usingComponents": {
+    "icon": "miniprogram_npm/@vant/weapp/icon/index"
+  },
+  "pages": [
+    "pages/index/index",  
+    "pages/logs/logs",
+    "pages/login/login",
+    "pages/phone-login/phone-login",
+    "pages/sport/sport",
+    "pages/car/car",
+    "pages/play/play",
+    "pages/message/message",
+    "pages/mine/mine",
+    "pages/study/study",
+    "pages/feedback/feedback",
+    "pages/setting/setting",
+    "pages/edit-profile/edit-profile",
+    "pages/community/community",
+    "pages/fabu/fabu",
+    "pages/chat/chat"
+  ],
+  "window": {
+    "navigationBarTitleText": "校园搭个伙", 
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  
+  
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于获取拼车路线和附近搭子"
+    }
+
+  }
+}

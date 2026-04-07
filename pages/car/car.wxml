@@ -1,0 +1,135 @@
+<!--pages/car/car.wxml-->
+<view class="carpool-container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <icon type="arrowleft" size="16" color="#333"></icon>
+    </view>
+    <text class="title">寻找你的拼车搭子</text>
+  </view>
+
+  <!-- 地图区域 -->
+  <view class="map-container">
+    <map 
+      id="map" 
+      longitude="116.397428" 
+      latitude="39.90923" 
+      scale="16" 
+      show-location
+      class="map"
+    >
+      <!-- 地图标记点 -->
+      <cover-view class="start-marker">
+        <cover-view class="marker-dot"></cover-view>
+        <cover-view class="marker-text">起点</cover-view>
+      </cover-view>
+      <cover-view class="end-marker">
+        <cover-view class="marker-dot"></cover-view>
+        <cover-view class="marker-text">终点</cover-view>
+      </cover-view>
+    </map>
+    
+    <!-- 地图操作按钮 -->
+    <view class="map-controls">
+      <view class="control-btn" bindtap="refreshLocation">
+        <icon type="location" size="18" color="#fff"></icon>
+        <text>我的位置</text>
+      </view>
+      <view class="control-btn" bindtap="zoomIn">
+        <icon type="add" size="18" color="#fff"></icon>
+      </view>
+      <view class="control-btn" bindtap="zoomOut">
+        <icon type="minus" size="18" color="#fff"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-container">
+    <view class="form-title">行程信息</view>
+    
+    <!-- 出发地 -->
+    <view class="form-item">
+      <icon type="location" size="20" color="#4CAF50"></icon>
+      <input 
+        class="input" 
+        placeholder="请输入出发地点" 
+        value="{{startLocation}}" 
+        bindinput="onStartInput"
+        placeholder-class="placeholder"
+      />
+      <view class="clear-btn" wx:if="{{startLocation}}" bindtap="clearStart">
+        <icon type="clear" size="16" color="#999"></icon>
+      </view>
+    </view>
+    
+    <!-- 目的地 -->
+    <view class="form-item">
+      <icon type="location" size="20" color="#FF5722"></icon>
+      <input 
+        class="input" 
+        placeholder="请输入目的地" 
+        value="{{endLocation}}" 
+        bindinput="onEndInput"
+        placeholder-class="placeholder"
+      />
+      <view class="clear-btn" wx:if="{{endLocation}}" bindtap="clearEnd">
+        <icon type="clear" size="16" color="#999"></icon>
+      </view>
+    </view>
+    
+    <!-- 出发日期 -->
+<view class="form-item">
+  <icon type="calendar" size="20" color="#2196F3"></icon>
+  <picker 
+    mode="date" 
+    value="{{departureDate}}" 
+    start="{{minDate}}"
+    end="{{maxDate}}"
+    bindchange="onDateChange"
+    class="picker"
+  >
+    <view class="picker-view">
+      <text wx:if="{{departureDate}}" class="picker-text">{{departureDate}}</text>
+      <text wx:else class="picker-placeholder">请选择出发日期</text>
+      <icon type="arrowright" size="16" color="#999"></icon>
+    </view>
+  </picker>
+</view>
+
+    <!-- 出发时间 -->
+    <view class="form-item">
+      <icon type="time" size="20" color="#2196F3"></icon>
+      <picker 
+        mode="time" 
+        value="{{departureTime}}" 
+        bindchange="onTimeChange"
+        class="picker"
+      >
+        <view class="picker-view">
+          <text wx:if="{{departureTime}}" class="picker-text">{{departureTime}}</text>
+          <text wx:else class="picker-placeholder">请选择出发时间</text>
+          <icon type="arrowright" size="16" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 附加信息（可选） -->
+    <view class="form-item">
+      <icon type="info" size="20" color="#9C27B0"></icon>
+      <input 
+        class="input" 
+        placeholder="备注（拼车人数、联系方式等，可选）" 
+        value="{{remark}}" 
+        bindinput="onRemarkInput"
+        placeholder-class="placeholder"
+      />
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn cancel-btn" bindtap="goBack">取消</button>
+      <button class="btn submit-btn" bindtap="submitForm">发布拼车</button>
+    </view>
+  </view>
+</view>

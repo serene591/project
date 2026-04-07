@@ -1,0 +1,111 @@
+/* pages/community/community.wxss */
+/* 页面背景 */
+.container {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding: 20rpx;
+  position: relative;
+}
+
+/* 空数据提示 */
+.empty {
+  text-align: center;
+  color: #999;
+  margin-top: 300rpx;
+}
+
+/* 帖子卡片 */
+.post-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 标题 */
+.post-item .title {
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+/* 内容 */
+.post-item .content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+
+/* 时间 */
+.post-item .time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 评论区域 */
+.comment-box {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #eee;
+}
+
+/* 评论标题 */
+.comment-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+/* 单条评论 */
+.comment-item {
+  padding: 10rpx 0;
+  font-size: 26rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 评论时间 */
+.com-time {
+  color: #999;
+  font-size: 22rpx;
+}
+
+/* 评论输入行 */
+.input-row {
+  display: flex;
+  margin-top: 15rpx;
+}
+
+/* 评论输入框 */
+.input-row input {
+  flex: 1;
+  height: 70rpx;
+  border: 1rpx solid #eee;
+  border-radius: 35rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+}
+
+/* 发送按钮 */
+.input-row button {
+  margin-left: 15rpx;
+  background: #07c160;
+  color: white;
+}
+
+/* 悬浮发布按钮 */
+.tab-item {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #07c160;
+  color: white;
+  text-align: center;
+  line-height: 100rpx;
+  font-size: 50rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.2);
+}

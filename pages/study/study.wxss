@@ -1,0 +1,119 @@
+/* 页面容器：全屏 + 相对定位 */
+.page-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* 防止滚动时背景图溢出 */
+}
+
+/* 背景图：绝对定位 + 铺满全屏（保持比例，覆盖整个页面） */
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* 背景图在底层 */
+}
+
+/* 表单卡片：居中 + 半透明白色背景（提升可读性） */
+.form-card {
+  position: relative;
+  width: 90%;
+  max-width: 300px;
+  margin: 20rpx auto;
+  padding: 20rpx;
+  background-color: rgba(255, 255, 255, 0.9); /* 半透明背景 */
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 标题样式 */
+.title {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* 地点类型单选组样式（与校区单选组保持一致） */
+.form-item radio-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* 防止选项过多换行 */
+}
+
+.radio-label {
+  margin-right: 32rpx; /* 选项之间的间距 */
+  display: flex;
+  align-items: center;
+}
+
+/* 其他地点输入框样式（与人数需求输入框保持一致） */
+.input {
+  width: 100%;
+  height: 60rpx;
+  padding: 0 16rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background-color: #fff;
+}
+
+/* 标签样式 */
+.label {
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+/* 输入框样式 */
+.input {
+  width: 100%;
+  height: 60rpx;
+  padding: 0 1rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size:28rpx;
+  background-color: #fff;
+}
+
+/* 单选按钮容器 */
+.radio-label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 30rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 校区选择项（和单选按钮同风格） */
+.campus .radio-label,
+.school .radio-label {
+  margin-right: 30rpx;
+}
+
+/* 文本域样式 */
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 16rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* 提交按钮样式 */
+.submit-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: #2f54eb;
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 40rpx;
+  margin-top: 30rpx;
+}

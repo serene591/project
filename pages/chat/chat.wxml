@@ -1,0 +1,117 @@
+<!-- pages/chat/chat.wxml -->
+<view class="chat-container">
+  <!-- 顶部导航栏 -->
+  <view class="chat-header">
+    <view class="header-left" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="header-center">
+      <text class="chat-title">{{chatName}}</text>
+      <text class="unread-count" wx:if="{{unreadCount > 0}}">{{unreadCount}}</text>
+    </view>
+    <view class="header-right" bindtap="showMoreOptions">
+      <text class="more-icon">⋯</text>
+    </view>
+  </view>
+
+  <!-- 消息列表（下拉加载更多） -->
+  <scroll-view 
+    class="chat-messages" 
+    scroll-y 
+    scroll-top="{{scrollTop}}"
+    bindscrolltoupper="onScrollToUpper"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view 
+      wx:for="{{messages}}" 
+      wx:key="id" 
+      class="message-item {{item.isSelf ? 'self' : 'other'}}"
+    >
+      <view class="message-avatar">
+        <image src="{{item.isSelf ? '/images/icons/default_avatar.jpg' : '/images/icons/bowl.jpg'}}" mode="aspectFill"></image>
+      </view>
+      <view class="message-content">
+        <view class="message-bubble">
+          <text>{{item.content}}</text>
+        </view>
+        <view class="message-time">{{item.time}}</view>
+        <view class="message-status" wx:if="{{item.isSelf && item.status}}">{{item.status}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="chat-input-area">
+    <!-- 语音/文本切换按钮 -->
+    <view class="input-switch" bindtap="toggleInputMode">
+      <image 
+        src="{{isVoiceInput ? '/images/icons/keyboard.png' : '/images/icons/microphone.png'}}" 
+        mode="aspectFit"
+      ></image>
+    </view>
+
+    <!-- 文本输入框（仅文本模式显示） -->
+    <input 
+      class="text-input" 
+      wx:if="{{!isVoiceInput}}"
+      value="{{inputText}}" 
+      placeholder="" 
+      bindinput="onInputChange" 
+      confirm-type="send" 
+      bindconfirm="sendTextMessage"
+    />
+
+    <!-- 语音输入区域（仅语音模式显示） -->
+    <view 
+      class="voice-input" 
+      wx:if="{{isVoiceInput}}"
+      bindtouchstart="startRecord" 
+      bindtouchend="stopRecord" 
+      bindtouchcancel="cancelRecord"
+    >
+      <text>{{isRecording ? '松开结束' : '按住说话'}}</text>
+    </view>
+
+    <!-- 表情按钮 -->
+    <view class="emoji-btn" bindtap="showEmojiPanel">
+      <image src="/images/icons/emoji.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 图片按钮 -->
+    <view class="image-btn" bindtap="chooseImage">
+      <image src="/images/icons/image.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 发送按钮（仅文本模式且有内容时显示） -->
+    <view 
+      class="send-btn" 
+      wx:if="{{!isVoiceInput && inputText.trim()}}" 
+      bindtap="sendTextMessage"
+    >
+      发送
+    </view>
+  </view>
+
+  <!-- 表情面板（示例，可扩展） -->
+  <view class="emoji-panel" wx:if="{{showEmoji}}">
+    <view 
+      class="emoji-item" 
+      wx:for="{{emojiList}}" 
+      wx:key="index" 
+      bindtap="selectEmoji"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 图片预览（示例，可扩展） -->
+  <view class="image-preview" wx:if="{{tempImagePath}}">
+    <image src="{{tempImagePath}}" mode="aspectFit"></image>
+    <view class="preview-actions">
+      <view bindtap="cancelImagePreview">取消</view>
+      <view bindtap="sendImage">发送</view>
+    </view>
+  </view>
+</view>

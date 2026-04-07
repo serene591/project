@@ -1,0 +1,70 @@
+<!--index.wxml-->
+<!-- 搭伙类型列表（4个） -->
+<!-- pages/index/index.wxml -->
+<view class="header">
+
+<text class="title"></text> <!-- 显示标题 -->
+
+  <!-- 搜索框区域 -->
+  <view class="search-bar">
+    <!-- 输入框：placeholder 显示提示文字 -->
+    <input 
+      class="search-input" 
+      placeholder="寻找你的搭子" 
+      placeholder-style="color:#999; font-size:16px;" 
+    />
+    <!-- 放大镜图标（用小程序内置图标示例，也可换图片） -->
+    <icon type="search" size="16" color="#999" class="search-icon" />
+  </view>
+</view>
+<view class="grid-container">
+
+  <view class="grid-item"bindtap="goToStudy">
+    <image src="/images/icons/study.jpg" mode="aspectFit"></image>
+    <text>学习</text>
+  </view>
+  
+  <view class="grid-item" bindtap="goToCar">
+    <image src="/images/icons/car.png" mode="aspectFit"></image>
+    <text>拼车</text>
+  </view>
+  
+  <view class="grid-item" bindtap="goToplay">
+    <image bindtap="goToplay" src="/images/icons/play.png" mode="aspectFit"/>
+  <text class="category-text">娱乐</text>
+</view>
+  
+
+  <view class="grid-item" bindtap="goToSport">
+    <image src="/images/icons/sport.png" mode="aspectFit"></image>
+    <text>运动</text>
+  </view>
+  
+</view>
+
+<!-- 底部导航栏 -->
+<view class="tabbar">
+  <view class="tab-item">
+    <image src="/images/icons/home.png" mode="aspectFit"></image>
+    <text>首页</text>
+  </view>
+
+  <view class="tab-item active" bindtap="goToCommunity">
+    <image src="/images/icons/group.png" mode="aspectFit"></image>
+    <text>社区</text>
+  </view>
+
+  
+  <view class="tab-item" bindtap="goToMessage">
+  <image src="/images/icons/message.png" mode="aspectFit"></image>
+  <text>消息</text>
+</view>
+  
+
+  <view class="tab-item"bindtap="goToMine">
+    <image src="/images/icons/user.png" mode="aspectFit"></image>
+    <text>我的</text>
+  </view>
+</view>
+
+

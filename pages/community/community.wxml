@@ -1,0 +1,39 @@
+<!-- 页面容器 -->
+<view class="container">
+  <!-- 帖子列表 -->
+  <view class="post-list">
+    <!-- 无帖子时提示 -->
+    <view class="empty" wx:if="{{postList.length == 0}}">
+      暂无话题，点击右下角 + 发布第一个话题吧
+    </view>
+
+    <!-- 循环展示所有帖子 -->
+    <view class="post-item" wx:for="{{postList}}" wx:key="index">
+      <view class="title">{{item.title}}</view>
+      <view class="content">{{item.content}}</view>
+      <view class="time">{{item.time}}</view>
+
+      <!-- 评论区域 -->
+      <view class="comment-box">
+        <view class="comment-title">评论（{{item.comments.length}}）</view>
+        
+        <!-- 评论列表 -->
+        <view class="comment-item" wx:for="{{item.comments}}" wx:for-item="com" wx:key="cidx">
+          <text>{{com.content}}</text>
+          <text class="com-time">{{com.time}}</text>
+        </view>
+
+        <!-- 发表评论 -->
+        <view class="input-row">
+          <input placeholder="说点什么..." value="{{nowComment}}" data-index="{{index}}" bindinput="onCommentInput"/>
+          <button size="mini" bindtap="sendComment" data-index="{{index}}">发送</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 右下角悬浮发布按钮 -->
+  <view class="tab-item" bindtap="goToPublish">
+    <text>+</text>
+  </view>
+</view>

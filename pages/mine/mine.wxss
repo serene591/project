@@ -1,0 +1,307 @@
+/* pages/mine/mine.wxss */
+
+.mine-page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f5f7fa 0%, #f5f7fa 300rpx, #f0f2f5 100%);
+  padding-bottom: 120rpx;
+  position: relative;
+}
+
+/* 沉浸式背景 */
+.top-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fcfcfc 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  z-index: 1;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 40rpx 30rpx 0;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 2;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+.user-card:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.12);
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-right: 30rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  padding: 3rpx;
+}
+
+.online-status {
+  position: absolute;
+  bottom: 6rpx;
+  right: 6rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background-color: #4CAF50;
+  border-radius: 50%;
+  border: 3rpx solid #fff;
+}
+
+.user-info-main {
+  flex: 1;
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.user-badge {
+  background: linear-gradient(45deg, #FFD700, #FF9800);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  font-family: 'Courier New', monospace;
+}
+
+.user-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.user-tags .tag {
+  background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+  color: #1976d2;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #bbdefb;
+}
+
+/* 统计数据 */
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(to right, #f8f9fa, #f1f3f5);
+  border-radius: 20rpx;
+  padding: 30rpx 0;
+  position: relative;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.stat-divider {
+  width: 1rpx;
+  background: linear-gradient(to bottom, transparent, #ddd, transparent);
+  height: 60%;
+  align-self: center;
+}
+
+/* 个人简介卡片 */
+.intro-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 30rpx 30rpx 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 20rpx;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.edit-btn icon {
+  margin-right: 8rpx;
+}
+
+.intro-content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #666;
+  padding: 0 8rpx;
+}
+
+.intro-content text {
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+/* 功能区网格 */
+.function-grid {
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx 30rpx 0;
+  padding: 20rpx 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.grid-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.grid-row:last-child {
+  margin-bottom: 0;
+}
+
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  transition: all 0.2s ease;
+}
+
+.grid-item:active {
+  background: #f8f9fa;
+  transform: scale(0.95);
+}
+
+.icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.grid-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.grid-text {
+  font-size: 24rpx;
+  color: #333;
+  text-align: center;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 40rpx;
+  left: 30rpx;
+  right: 30rpx;
+  display: flex;
+  gap: 20rpx;
+  z-index: 100;
+}
+
+.edit-profile-btn,
+.share-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.edit-profile-btn:active,
+.share-btn:active {
+  transform: scale(0.98);
+}
+
+.edit-profile-btn {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  font-weight: 500;
+}
+
+.share-btn {
+  background: #fff;
+  color: #333;
+  border: 2rpx solid #e0e0e0;
+  font-weight: 500;
+}
+
+.edit-profile-btn icon,
+.share-btn icon {
+  margin-right: 12rpx;
+}

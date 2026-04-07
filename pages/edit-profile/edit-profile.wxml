@@ -1,0 +1,280 @@
+<!-- pages/edit-profile/edit-profile.wxml -->
+<view class="edit-profile-page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <icon type="arrowleft" size="20" color="#333"></icon>
+    </view>
+    <view class="nav-save" bindtap="saveProfile">保存</view>
+  </view>
+
+  <!-- 主要内容区 -->
+  <scroll-view class="content-scroll" scroll-y>
+    <!-- 头像上传区 -->
+    <view class="avatar-section">
+      <view class="section-title">个人头像</view>
+      <view class="avatar-upload" bindtap="chooseAvatar">
+        <view class="avatar-preview">
+          <image class="avatar-image" src="{{avatar}}" mode="aspectFill"></image>
+          <view class="avatar-edit">
+            <icon type="camera" size="20" color="#fff"></icon>
+          </view>
+        </view>
+        <text class="upload-tip">点击更换头像</text>
+      </view>
+    </view>
+
+    <!-- 基本信息表单 -->
+    <view class="form-container">
+      <!-- 昵称 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="person" size="18" color="#666"></icon>
+          <text>昵称</text>
+        </view>
+        <input 
+          class="item-input" 
+          placeholder="请输入昵称" 
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+          maxlength="20"
+          placeholder-class="input-placeholder"
+        />
+        <view class="item-clear" wx:if="{{nickname}}" bindtap="clearNickname">
+          <icon type="clear" size="16" color="#999"></icon>
+        </view>
+      </view>
+
+      <!-- 性别 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="gender" size="18" color="#666"></icon>
+          <text>性别</text>
+        </view>
+        <picker 
+          mode="selector" 
+          range="{{genderOptions}}"
+          value="{{genderIndex}}"
+          bindchange="onGenderChange"
+        >
+          <view class="item-picker">
+            <text wx:if="{{gender}}" class="picker-text">{{gender}}</text>
+            <text wx:else class="picker-placeholder">请选择性别</text>
+            <icon type="arrowright" size="16" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 学校 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="location" size="18" color="#666"></icon>
+          <text>学校</text>
+        </view>
+        <picker 
+          mode="selector" 
+          range="{{schoolOptions}}"
+          value="{{schoolIndex}}"
+          bindchange="onSchoolChange"
+        >
+          <view class="item-picker">
+            <text wx:if="{{school}}" class="picker-text">{{school}}</text>
+            <text wx:else class="picker-placeholder">请选择学校</text>
+            <icon type="arrowright" size="16" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 学院 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="shop" size="18" color="#666"></icon>
+          <text>学院</text>
+        </view>
+        <input 
+          class="item-input" 
+          placeholder="请输入所在学院" 
+          value="{{college}}"
+          bindinput="onCollegeInput"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+
+      <!-- 年级 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="flag" size="18" color="#666"></icon>
+          <text>年级</text>
+        </view>
+        <picker 
+          mode="selector" 
+          range="{{gradeOptions}}"
+          value="{{gradeIndex}}"
+          bindchange="onGradeChange"
+        >
+          <view class="item-picker">
+            <text wx:if="{{grade}}" class="picker-text">{{grade}}</text>
+            <text wx:else class="picker-placeholder">请选择年级</text>
+            <icon type="arrowright" size="16" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 生日 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="birthday" size="18" color="#666"></icon>
+          <text>生日</text>
+        </view>
+        <picker 
+          mode="date" 
+          value="{{birthday}}"
+          start="1990-01-01"
+          end="{{maxDate}}"
+          bindchange="onBirthdayChange"
+        >
+          <view class="item-picker">
+            <text wx:if="{{birthday}}" class="picker-text">{{birthday}}</text>
+            <text wx:else class="picker-placeholder">请选择出生日期</text>
+            <icon type="arrowright" size="16" color="#999"></icon>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 手机号 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="phone" size="18" color="#666"></icon>
+          <text>手机号</text>
+        </view>
+        <input 
+          class="item-input" 
+          placeholder="请输入手机号" 
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+          type="number"
+          maxlength="11"
+          placeholder-class="input-placeholder"
+        />
+        <view class="item-clear" wx:if="{{phone}}" bindtap="clearPhone">
+          <icon type="clear" size="16" color="#999"></icon>
+        </view>
+      </view>
+
+      <!-- 微信 -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="wechat" size="18" color="#666"></icon>
+          <text>微信</text>
+        </view>
+        <input 
+          class="item-input" 
+          placeholder="请输入微信号" 
+          value="{{wechat}}"
+          bindinput="onWechatInput"
+          placeholder-class="input-placeholder"
+        />
+        <view class="item-clear" wx:if="{{wechat}}" bindtap="clearWechat">
+          <icon type="clear" size="16" color="#999"></icon>
+        </view>
+      </view>
+
+      <!-- QQ -->
+      <view class="form-item">
+        <view class="item-label">
+          <icon type="qq" size="18" color="#666"></icon>
+          <text>QQ</text>
+        </view>
+        <input 
+          class="item-input" 
+          placeholder="请输入QQ号" 
+          value="{{qq}}"
+          bindinput="onQqInput"
+          type="number"
+          placeholder-class="input-placeholder"
+        />
+        <view class="item-clear" wx:if="{{qq}}" bindtap="clearQq">
+          <icon type="clear" size="16" color="#999"></icon>
+        </view>
+      </view>
+
+      <!-- 个人简介 -->
+      <view class="form-item form-item-full">
+        <view class="item-label">
+          <icon type="edit" size="18" color="#666"></icon>
+          <text>个人简介</text>
+        </view>
+        <textarea 
+          class="item-textarea" 
+          placeholder="介绍一下自己吧~（200字以内）" 
+          value="{{intro}}"
+          bindinput="onIntroInput"
+          maxlength="200"
+          placeholder-class="textarea-placeholder"
+        ></textarea>
+        <view class="textarea-counter">{{intro.length}}/200</view>
+      </view>
+
+      <!-- 兴趣爱好 -->
+      <view class="form-item form-item-full">
+        <view class="item-label">
+          <icon type="like" size="18" color="#666"></icon>
+          <text>兴趣爱好</text>
+        </view>
+        <view class="hobby-tags">
+          <view 
+            class="hobby-tag {{hobby.selected ? 'selected' : ''}}"
+            wx:for="{{hobbyOptions}}"
+            wx:key="id"
+            data-index="{{index}}"
+            bindtap="toggleHobby"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 期望搭伙类型 -->
+      <view class="form-item form-item-full">
+        <view class="item-label">
+          <icon type="friend" size="18" color="#666"></icon>
+          <text>期望搭伙类型</text>
+        </view>
+        <view class="partner-tags">
+          <view 
+            class="partner-tag {{partner.selected ? 'selected' : ''}}"
+            wx:for="{{partnerOptions}}"
+            wx:key="id"
+            data-index="{{index}}"
+            bindtap="togglePartner"
+          >
+            <icon type="{{item.icon}}" size="16" color="{{partner.selected ? '#fff' : '#666'}}"></icon>
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 活跃时间 -->
+      <view class="form-item form-item-full">
+        <view class="item-label">
+          <icon type="time" size="18" color="#666"></icon>
+          <text>活跃时间</text>
+        </view>
+        <view class="time-tags">
+          <view 
+            class="time-tag {{time.selected ? 'selected' : ''}}"
+            wx:for="{{timeOptions}}"
+            wx:key="id"
+            data-index="{{index}}"
+            bindtap="toggleTime"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 安全区域 -->
+    <view class="safe-area"></view>
+  </scroll-view>
+</view>

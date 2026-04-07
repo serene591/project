@@ -1,0 +1,116 @@
+<!-- pages/feedback/feedback.wxml -->
+<view class="feedback-page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <icon type="arrowleft" size="20" color="#333"></icon>
+    </view>
+  </view>
+
+  <!-- 反馈表单 -->
+  <view class="feedback-container">
+    <!-- 问题类型选择 -->
+    <view class="form-section">
+      <view class="section-title">问题类型</view>
+      <view class="type-options">
+        <view 
+          class="type-option {{selectedType === 1 ? 'active' : ''}}" 
+          bindtap="selectType" 
+          data-type="1"
+        >
+          <view class="option-icon">🐛</view>
+          <text>BUG反馈</text>
+        </view>
+        <view 
+          class="type-option {{selectedType === 2 ? 'active' : ''}}" 
+          bindtap="selectType" 
+          data-type="2"
+        >
+          <view class="option-icon">💡</view>
+          <text>功能建议</text>
+        </view>
+        <view 
+          class="type-option {{selectedType === 3 ? 'active' : ''}}" 
+          bindtap="selectType" 
+          data-type="3"
+        >
+          <view class="option-icon">🔧</view>
+          <text>体验优化</text>
+        </view>
+        <view 
+          class="type-option {{selectedType === 4 ? 'active' : ''}}" 
+          bindtap="selectType" 
+          data-type="4"
+        >
+          <view class="option-icon">❓</view>
+          <text>其他问题</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 反馈内容 -->
+    <view class="form-section">
+      <view class="section-title">反馈内容</view>
+      <textarea 
+        class="feedback-textarea" 
+        placeholder="请详细描述您的问题或建议（200字以内）" 
+        maxlength="200" 
+        value="{{feedbackContent}}"
+        bindinput="onContentInput"
+        placeholder-class="textarea-placeholder"
+      ></textarea>
+      <view class="word-count">{{contentLength}}/200</view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-section">
+      <view class="section-title">联系方式（选填）</view>
+      <input 
+        class="contact-input" 
+        placeholder="请输入您的QQ/微信/手机号" 
+        value="{{contactInfo}}"
+        bindinput="onContactInput"
+        placeholder-class="input-placeholder"
+      />
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-section">
+      <view class="section-title">相关截图（选填）</view>
+      <view class="image-upload">
+        <view 
+          class="image-item" 
+          wx:for="{{images}}" 
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="previewImage"
+        >
+          <image src="{{item}}" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view 
+          class="upload-btn {{images.length >= 3 ? 'disabled' : ''}}" 
+          bindtap="chooseImage"
+        >
+          <icon type="add" size="28" color="#999"></icon>
+          <text>添加图片</text>
+          <text class="upload-hint">最多3张</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button 
+      class="submit-btn {{canSubmit ? '' : 'disabled'}}" 
+      bindtap="submitFeedback"
+      disabled="{{!canSubmit}}"
+    >
+      提交反馈
+    </button>
+    <view class="hint-text">
+      提交后我们会在1-3个工作日内回复，感谢您的支持！
+    </view>
+  </view>
+</view>

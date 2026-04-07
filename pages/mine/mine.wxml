@@ -1,0 +1,103 @@
+<!-- pages/mine/mine.wxml -->
+<view class="mine-page">
+  <!-- 沉浸式顶部背景 -->
+  <view class="top-bg"></view>
+  
+  <!-- 用户信息卡片（悬浮效果） -->
+  <view class="user-card">
+    <!-- 头像和基本信息 -->
+    <view class="user-header">
+      <view class="avatar-wrapper">
+        <image class="user-avatar" src="/images/icons/avatar6.jpg" mode="aspectFill"></image>
+        <view class="online-status"></view>
+      </view>
+      <view class="user-info-main">
+        <view class="user-name-row">
+          <text class="user-name">momo</text>
+          <view class="user-badge">VIP</view>
+        </view>
+        <view class="user-id">ID: GDMU25209666888</view>
+        <view class="user-tags">
+          <view class="tag">广东医科大学</view>
+          <view class="tag">生物医学工程学院</view>
+          <view class="tag">大一</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 信誉分和统计数据 -->
+    <view class="user-stats">
+      <view class="stat-item">
+        <text class="stat-value">100</text>
+        <text class="stat-label">信誉分</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">12</text>
+        <text class="stat-label">发布</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">36</text>
+        <text class="stat-label">好友</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">128</text>
+        <text class="stat-label">获赞</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 个人简介卡片 -->
+  <view class="intro-card">
+    <view class="card-header">
+      <text class="card-title">个人简介</text>
+      <view class="edit-btn" bindtap="editIntro">
+        <icon type="edit" size="16" color="#666"></icon>
+        <text>编辑</text>
+      </view>
+    </view>
+    <view class="intro-content">
+      已飞0国｜广东留子｜男女混血｜Wild Chicken University｜中国留宿生｜加里敦offer｜华籍华人｜OPPOA5（无SIM）PDD资深买手｜蜜雪冰城品鉴师｜0年国奖|国家级身份证持有者｜英语四六级没考｜雅思托福没考｜恩格尔系数1.00｜诺贝尔奖觊觎者|Internet冲浪达人｜熟练掌握🇨🇳语言|个人存款0.0001百万｜花呗抖音月付|莫欺少年穷|莫欺中年穷|莫欺老年穷
+    </view>
+  </view>
+  
+  <!-- 核心功能区 -->
+  <view class="function-grid">
+    <!-- 第一行 -->
+    <view class="grid-row">
+      <view class="grid-item" bindtap="goToCollection">
+        <image class="grid-icon" src="/images/icons/love.png" mode="aspectFill"></image>
+        <icon type="star" size="20" color="#fff"></icon>
+        <text class="grid-text">我的收藏</text>
+      </view>
+      <view class="grid-item" bindtap="goToHistory">
+        <image class="grid-icon" src="/images/icons/history.png" mode="aspectFit"></image>
+        <text class="grid-text">浏览记录</text>
+      </view>
+      <view class="grid-item" bindtap="goToFeedback">
+        <image class="grid-icon" src="/images/icons/feedback.png" mode="aspectFill"></image>
+        <icon type="message" size="20" color="#fff"></icon>
+        <text class="grid-text">意见反馈</text>
+      </view>
+      <view class="grid-item" bindtap="goToSettings">
+        <image class="grid-icon" src="/images/icons/setting.png" mode="aspectFill"></image>
+        <icon type="setting" size="20" color="#fff"></icon>
+        <text class="grid-text">设置</text>
+      </view>
+    </view>
+  </view>
+    
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <button class="edit-profile-btn" bindtap="goToEdit">
+      <icon type="edit" size="16"></icon>
+      <text>编辑资料</text>
+    </button>
+    <button class="share-btn" bindtap="shareProfile">
+      <icon type="share" size="16"></icon>
+      <text>分享名片</text>
+    </button>
+  </view>
+</view>

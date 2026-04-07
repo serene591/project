@@ -1,0 +1,17 @@
+<!--pages/fabu/fabu.wxml-->
+<view class="container">
+  <!-- 标题输入 -->
+  <view class="item">
+    <text>标题</text>
+    <input placeholder="请输入标题" value="{{title}}" bindinput="inputTitle" maxlength="30"/>
+  </view>
+
+  <!-- 内容输入 -->
+  <view class="item">
+    <text>内容</text>
+    <textarea placeholder="请输入内容" value="{{content}}" bindinput="inputContent" auto-height></textarea>
+  </view>
+
+  <!-- 发布按钮 -->
+  <button class="btn" bindtap="publish">发布话题</button>
+</view>

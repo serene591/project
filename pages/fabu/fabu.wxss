@@ -1,0 +1,26 @@
+/* pages/fabu/fabu.wxss */
+.container {
+  padding: 30rpx;
+}
+.item {
+  margin-bottom: 30rpx;
+}
+.item text {
+  display: block;
+  font-size: 30rpx;
+  margin-bottom: 15rpx;
+}
+.item input, .item textarea {
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+.item textarea {
+  min-height: 200rpx;
+}
+.btn {
+  background: #07c160;
+  color: white;
+  margin-top: 30rpx;
+}

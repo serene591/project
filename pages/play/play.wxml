@@ -1,0 +1,248 @@
+<!-- 寻找娱乐搭子页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header" style="width: 712rpx; display: block; box-sizing: border-box">
+    <text class="title">娱乐</text>
+    <text class="subtitle">找到志同道合的玩伴，一起快乐玩耍！</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    
+    <!-- 1. 选择娱乐项目 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">1. 选择娱乐项目</text>
+        <text class="required">*必选</text>
+      </view>
+      
+      <view class="project-list">
+        <!-- 3x3布局，9个项目，居中显示 -->
+        <view 
+          class="project-item {{selectedProject === 'concert' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="concert"
+        >
+          <text class="project-icon">🎤</text>
+          <text class="project-name">演唱会</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'livehouse' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="livehouse"
+        >
+          <text class="project-icon">🎸</text>
+          <text class="project-name">LiveHouse</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'music_festival' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="music_festival"
+        >
+          <text class="project-icon">🎵</text>
+          <text class="project-name">音乐节</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'movie' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="movie"
+        >
+          <text class="project-icon">🎬</text>
+          <text class="project-name">电影</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'escape_room' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="escape_room"
+        >
+          <text class="project-icon">🔍</text>
+          <text class="project-name">密室逃脱</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'script_killing' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="script_killing"
+        >
+          <text class="project-icon">🎭</text>
+          <text class="project-name">剧本杀</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'esports' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="esports"
+        >
+          <text class="project-icon">🎮</text>
+          <text class="project-name">电竞</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'comic_con' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="comic_con"
+        >
+          <text class="project-icon">🎪</text>
+          <text class="project-name">漫展</text>
+        </view>
+        
+        <view 
+          class="project-item {{selectedProject === 'other' ? 'selected' : ''}}" 
+          bindtap="selectProject" 
+          data-id="other"
+        >
+          <text class="project-icon">➕</text>
+          <text class="project-name">其他</text>
+        </view>
+      </view>
+      
+      <!-- 其他项目的输入框 -->
+      <view class="custom-input-container" wx:if="{{selectedProject === 'other'}}">
+        <input 
+          class="custom-input" 
+          placeholder="请输入具体的娱乐项目" 
+          placeholder-class="placeholder"
+          value="{{otherProject}}"
+          bindinput="inputOtherProject"
+          maxlength="20"
+        />
+        <text class="input-tip">例如：桌游、爬山、聚餐等</text>
+      </view>
+    </view>
+
+    <!-- 2. 选择时间范围 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">2. 选择时间范围</text>
+        <text class="required">*必填</text>
+      </view>
+      
+      <view class="time-picker-group">
+        <view class="time-picker-item">
+          <text class="picker-label">开始日期</text>
+          <picker 
+            mode="date" 
+            value="{{startDate}}" 
+            start="2026-03-20" 
+            end="2027-12-31"
+            bindchange="onStartDateChange"
+          >
+            <view class="picker-content">
+              <text>{{startDate || '选择日期'}}</text>
+              <text class="picker-icon">📅</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="time-picker-item">
+          <text class="picker-label">开始时间</text>
+          <picker 
+            mode="time" 
+            value="{{startTime}}" 
+            bindchange="onStartTimeChange"
+          >
+            <view class="picker-content">
+              <text>{{startTime || '选择时间'}}</text>
+              <text class="picker-icon">⏰</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="time-picker-item">
+          <text class="picker-label">结束日期</text>
+          <picker 
+            mode="date" 
+            value="{{endDate}}" 
+            start="{{startDate || '2026-03-20'}}" 
+            end="2027-12-31"
+            bindchange="onEndDateChange"
+          >
+            <view class="picker-content">
+              <text>{{endDate || '选择日期'}}</text>
+              <text class="picker-icon">📅</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="time-picker-item">
+          <text class="picker-label">结束时间</text>
+          <picker 
+            mode="time" 
+            value="{{endTime}}" 
+            bindchange="onEndTimeChange"
+          >
+            <view class="picker-content">
+              <text>{{endTime || '选择时间'}}</text>
+              <text class="picker-icon">⏰</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 选择场地/地点 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">3. 选择场地/地点</text>
+        <text class="optional">（选填）</text>
+      </view>
+      
+      <view class="venue-input-group">
+        <textarea 
+          class="venue-input" 
+          placeholder="请输入具体地点（如：XX电影院、XX体育馆等）" 
+          placeholder-class="placeholder"
+          bindinput="inputVenue"
+          value="{{venue}}"
+         style="position: relative; left: -22rpx; top: 0rpx"></textarea>
+        <view class="venue-type">
+          <text class="type-label">场地类型：</text>
+          <text class="type-value">室内/室外/线上/不限</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 对搭子的要求 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">4. 对搭子的要求</text>
+        <text class="optional">（选填）</text>
+      </view>
+      
+      <view class="requirement-group">
+        <view class="requirement-item">
+          <text class="req-label">性别：</text>
+          <picker 
+            mode="selector" 
+            range="{{genderOptions}}" 
+            value="{{genderIndex}}" 
+            bindchange="onGenderChange"
+          >
+            <view class="req-picker">
+              <text>{{genderOptions[genderIndex]}}</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="requirement-item">
+          <text class="req-label">人数：</text>
+          <input 
+            class="req-input" 
+            type="number" 
+            placeholder="请输入人数" 
+            placeholder-class="placeholder"
+            bindinput="inputPeopleCount"
+            value="{{peopleCount}}"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="submitForm" style="height: 74rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">寻找搭子</button>
+  </view>
+</view>

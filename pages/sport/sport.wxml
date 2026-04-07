@@ -1,0 +1,217 @@
+<!--pages/sport/sport.wxml-->
+
+<view class="container">
+  <!-- 头部 -->
+  <view class="header" style="width: 700rpx; display: block; box-sizing: border-box">
+    <view class="title">运动</view>
+    <view class="subtitle">寻找志同道合的运动伙伴</view>
+  </view>
+  
+  <!-- 运动项目选择 -->
+  <view class="section" style="width: 650rpx; display: block; box-sizing: border-box">
+    <view class="section-header">
+      <view class="section-title">运动项目</view>
+      <view class="section-required">必填</view>
+    </view>
+
+    <view class="project-list" style="height: 300rpx; display: flex; box-sizing: border-box">
+    <!--3x3布局，9个项目，居中显示-->
+      <view
+      class="project-item {{selectedProject === 'run' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="run"
+       style="position: relative; left: -100rpx; top: 0rpx">
+      <text class="project-name">校园跑</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'basketball' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="basketball"
+       style="position: relative; left: -88rpx; top: -2rpx">
+      <text class="project-name">篮球</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'paiqiu' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="paiqiu"
+       style="position: relative; left: 304rpx; top: -93rpx">
+      <text class="project-name">排球</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'pingpangqiu' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="pingpangqiu"
+       style="position: relative; left: -291rpx; top: 0rpx">
+      <text class="project-name">乒乓球</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'jianshen' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="jianshen"
+       style="position: relative; left: 105rpx; top: -95rpx">
+      <text class="project-name">健身</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'jianshencao' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="jianshencao"
+       style="position: relative; left: -292rpx; top: 2rpx">
+      <text class="project-name">健身操</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'yangshencao' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="yangshencao"
+       style="position: relative; left: 106rpx; top: -97rpx">
+      <text class="project-name">养生操</text>
+      </view>    
+
+      <view 
+      class="project-item {{selectedProject === 'jianfei' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="jianfei"
+       style="position: relative; left: 114rpx; top: -181rpx">
+      <text class="project-name">减肥</text>
+      </view>
+        
+      <view 
+      class="project-item {{selectedProject === 'other' ? 'selected' : ''}}" 
+      bindtap="selectProject" 
+      data-id="other"
+       style="position: relative; left: 208rpx; top: -193rpx">
+      <text class="project-name">其他</text>
+      </view>
+    </view>
+  </view>
+
+
+  
+  <!-- 运动类型选择 -->
+  <view class="section" style="width: 650rpx; display: block; box-sizing: border-box; height: 100rpx">
+    <view class="section-header">
+      <view class="section-title">运动类型</view>
+      <view class="section-required">必填</view>
+      <radio-group bindchange="onSportTypeSelect">
+        <label><radio value="长期运动" />长期运动</label>
+        <label><radio value="短期运动" />短期运动</label>
+      </radio-group>
+    </view>
+  </view>
+
+  
+  <!-- 短期运动的时间选择 -->
+  <view class="section" wx:if="{{sportType === '短期运动'}}">
+    <view class="section-header">
+      <view class="section-title">运动时间</view>
+      <view class="section-required">必填</view>
+    </view>
+    
+    <!-- 开始时间 -->
+    <view class="time-row">
+      <view class="time-label">开始时间</view>
+      <picker mode="date" bindchange="onStartDateChange" value="{{startDate}}">
+        <view class="time-input">{{startDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" bindchange="onStartTimeChange" value="{{startTime}}">
+        <view class="time-input">{{startTime || '选择时间'}}</view>
+      </picker>
+    </view>
+    
+    <!-- 结束时间 -->
+    <view class="time-row">
+      <view class="time-label">结束时间</view>
+      <picker mode="date" bindchange="onEndDateChange" value="{{endDate}}">
+        <view class="time-input">{{endDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" bindchange="onEndTimeChange" value="{{endTime}}">
+        <view class="time-input">{{endTime || '选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+  
+  <!-- 人数设置 -->
+  <view class="section" style="width: 650rpx; display: block; box-sizing: border-box">
+    <view class="section-header">
+      <view class="section-title">人数设置</view>
+      <view class="section-required">必填</view>
+    </view>
+    
+    <!-- 所需人数 -->
+    <view class="people-row">
+      <view class="people-label">所需人数</view>
+      <input 
+        class="people-input"
+        type="number"
+        placeholder="请输入人数"
+        value="{{requiredPeople}}"
+        bindinput="onRequiredPeopleInput"
+        maxlength="3"
+      />
+      <view class="people-unit">人</view>
+    </view>
+    
+    <!-- 已有人数 -->
+    <view class="people-row">
+      <view class="people-label">已有人数</view>
+      <input 
+        class="people-input"
+        type="number"
+        placeholder="请输入人数"
+        value="{{currentPeople}}"
+        bindinput="onCurrentPeopleInput"
+        maxlength="3"
+      />
+      <view class="people-unit">人</view>
+    </view>
+    
+    <!-- 人数提示 -->
+    <view class="people-hint" wx:if="{{peopleHint}}">
+      {{peopleHint}}
+    </view>
+  </view>
+  
+  <!-- 场地选择 -->
+  <view class="section" style="width: 650rpx; display: block; box-sizing: border-box; height: 100rpx">
+    <view class="section-header">
+      <view class="section-title">活动场地</view>
+      <view class="section-required">必填</view>
+      <radio-group bindchange="onLocationSelect">
+        <label><radio value="校内" />校内</label>
+        <label><radio value="校外" />校外</label>
+      </radio-group>
+    </view>
+  </view>
+  
+  <!-- 备注 -->
+  <view class="section" style="width: 650rpx; display: block; box-sizing: border-box; height: 300rpx">
+    <view class="section-header">
+      <view class="section-title">备注</view>
+      <view class="section-optional">选填</view>
+    </view>
+    <textarea style="position: relative; left: 0rpx; top: -20rpx; height: 227rpx; display: block; box-sizing: border-box" 
+      class="remark-input"
+      placeholder="请填写备注信息，如：运动强度、装备要求、注意事项等"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="200"
+      show-count
+    />
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-container">
+    <button 
+      class="submit-btn" 
+      bindtap="onSubmit"
+      hover-class="submit-btn-hover"
+    >
+      发布搭伙
+    </button>
+  </view>
+</view>

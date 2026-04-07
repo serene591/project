@@ -1,0 +1,150 @@
+<!-- pages/message/message.wxml -->
+<view class="message-container">
+  <!-- 顶部标题栏（隐藏） -->
+  <view class="header" style="display: none;">
+    <view class="header-left">
+      <text class="header-title">消息</text>
+      <text class="header-subtitle">校园搭个伙</text>
+    </view>
+    <view class="header-right">
+      <view class="icon-btn" bindtap="searchMessage">
+        <text class="icon-search">🔍</text>
+      </view>
+      <view class="icon-btn" bindtap="goToSettings">
+        <text class="icon-settings">⚙️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏（新增） -->
+  <view class="search-bar" bindtap="searchMessage" style="width: 675rpx; display: block; box-sizing: border-box; position: relative; left: 18rpx; top: 14rpx">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索聊天、通知或提醒...</text>
+    </view>
+  </view>
+
+  <!-- 消息类型切换（标签栏） -->
+  <view class="message-tabs" style="height: 81rpx; display: flex; box-sizing: border-box; width: 675rpx; position: relative; left: 18rpx; top: 20rpx">
+    <view 
+      class="tab-item {{activeTab === 0 ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-index="0"
+    >
+      <text style="position: relative; left: 0rpx; top: 5rpx">聊天</text>
+      <view class="tab-badge" wx:if="{{unreadChats > 0}}" style="position: absolute; left: -1rpx; top: 2rpx">{{unreadChats > 99 ? '99+' : unreadChats}}</view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 1 ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-index="1"
+    >
+      <text style="position: relative; left: 1rpx; top: 5rpx">系统通知</text>
+      
+    </view>
+    <view 
+      class="tab-item {{activeTab === 2 ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-index="2"
+    >
+      <text style="position: relative; left: -1rpx; top: 5rpx">出行提醒</text>
+      
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y>
+   <!-- 聊天列表 -->
+<block wx:if="{{activeTab === 0}}">
+  <view 
+    class="chat-item" 
+    wx:for="{{chatList}}" 
+    wx:key="id" 
+    bindtap="openChat" 
+    data-id="{{item.id}}"
+    style="height: 197rpx; display: flex; box-sizing: border-box"
+  >
+    <!-- 头像容器，为红点提供定位基准 -->
+    <view class="chat-avatar-container" style="position: relative; left: -10rpx; top: 0rpx">
+      <image class="chat-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      <!-- 头像红点，与标签栏红点样式一致 -->
+      <view class="avatar-badge" wx:if="{{item.unread > 0}}" style="position: absolute; left: -20rpx; top: -20rpx">
+        {{item.unread > 99 ? '99+' : item.unread}}
+      </view>
+    </view>
+    <view class="chat-content">
+      <view class="chat-header" style="position: relative; left: -75rpx; top: 0rpx">
+        <text class="chat-name" style="position: relative; left: 77rpx; top: 5rpx">{{item.name}}</text>
+        <text class="chat-time" style="position: relative; left: 0rpx; top: 7rpx">{{item.time}}</text>
+      </view>
+      <view class="chat-preview">
+        <text class="chat-last-msg" style="position: relative; left: 0rpx; top: 17rpx">{{item.lastMessage}}</text>
+      </view>
+      <view class="chat-info">
+        <text class="chat-route" style="width: 322rpx; display: flex; box-sizing: border-box; position: relative; left: -77rpx; top: 31rpx">📍 {{item.route}}</text>
+        <text class="chat-time-range" style="position: relative; left: -75rpx; top: 31rpx; width: 237rpx; display: flex; box-sizing: border-box">⏰ {{item.timeRange}}</text>
+      </view>
+    </view>
+  </view>
+</block>
+
+    <!-- 系统通知列表 -->
+<block wx:if="{{activeTab === 1}}">
+  <view 
+    class="notice-item {{item.type}}" 
+    wx:for="{{noticeList}}" 
+    wx:key="id" 
+    bindtap="viewNotice" 
+    data-id="{{item.id}}"
+  >
+    <!-- 红点（仅支付成功时显示） -->
+    <view class="notice-badge" wx:if="{{item.title === '支付成功'}}">
+      {{item.unread > 9 ? '9+' : item.unread}}
+    </view>
+
+    <view class="notice-icon {{item.type}}">
+      <text>{{item.icon}}</text>
+    </view>
+    <view class="notice-content">
+      <view class="notice-header">
+        <text class="notice-title">{{item.title}}</text>
+        <text class="notice-time">{{item.time}}</text>
+      </view>
+      <text class="notice-desc">{{item.description}}</text>
+      <!-- 待处理标签已删除 -->
+    </view>
+  </view>
+</block>
+
+    <!-- 出行提醒列表 -->
+    <block wx:if="{{activeTab === 2}}">
+      <view 
+        class="alert-item" 
+        wx:for="{{alertList}}" 
+        wx:key="id" 
+        bindtap="viewAlert" 
+        data-id="{{item.id}}"
+      >
+        <view class="alert-icon">
+          <text>{{item.icon}}</text>
+        </view>
+        <view class="alert-content">
+          <view class="alert-header">
+            <text class="alert-title">{{item.title}}</text>
+            <text class="alert-time">{{item.time}}</text>
+          </view>
+          <text class="alert-desc">{{item.description}}</text>
+          <view class="alert-details">
+            <text class="detail-item">🚗 {{item.vehicle}}</text>
+            <text class="detail-item">👥 {{item.people}}人</text>
+            <text class="detail-item">💰 {{item.price}}元/人</text>
+          </view>
+          <view class="alert-actions">
+            <button class="action-btn confirm" bindtap="confirmAlert" data-id="{{item.id}}">确认</button>
+            <button class="action-btn cancel" bindtap="cancelAlert" data-id="{{item.id}}">取消</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

@@ -1,0 +1,118 @@
+<!-- study.wxml -->
+<view class="page-container">
+  <!-- 全屏背景图 -->
+  <image 
+    class="bg-image" 
+    src="/images/icons/bg-watercolor.png" 
+    mode="aspectFill"
+  />
+
+  <!-- 表单内容区域 -->
+  <view class="form-card" style="width: 604rpx; height: 1275rpx; display: block; box-sizing: border-box; left: -2rpx; top: 39rpx; position: relative">
+    <!-- 标题 -->
+    <view class="title" style="width: 560rpx; height: 95rpx; display: block; box-sizing: border-box; position: relative; left: -2rpx; top: 16rpx">寻找你的学习搭子</view>
+
+    <!-- 人数需求 -->
+    <view class="form-item" style="position: relative; left: 11rpx; top: -22rpx">
+      <text class="label" style="position: relative; left: -8rpx; top: -39rpx">人数需求：</text>
+      <input style="position: relative; left: -8rpx; top: -24rpx; width: 539rpx; height: 66rpx; display: block; box-sizing: border-box" 
+        class="input" 
+        placeholder="请输入人数" 
+        bindinput="onPeopleInput" 
+      />
+    </view>
+
+    <!-- 地点选择（校内/校外切换） -->
+    <view class="form-item">
+      <text class="label">地点：</text>
+      <radio-group bindchange="onLocationChange">
+        <label class="radio-label">
+          <radio value="校内" checked="{{location === '校内'}}" />校内
+        </label>
+        <label class="radio-label">
+          <radio value="校外" checked="{{location === '校外'}}" />校外
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 校内校区选择（仅在校内时显示） -->
+    <view class="form-item campus" wx:if="{{location === '校内'}}">
+      <text class="label">校区：</text>
+      <radio-group bindchange="onCampusChange">
+        <label class="radio-label">
+          <radio value="东莞校区" checked="{{campus === '东莞校区'}}" />东莞校区
+        </label>
+        <label class="radio-label">
+          <radio value="湛江校区" checked="{{campus === '湛江校区'}}" />湛江校区
+        </label>
+      </radio-group>
+    </view>
+
+<!-- 校内选择（只有选校内时才显示） -->
+<view class="form-item" wx:if="{{location === '校内'}}">
+  <text class="label">地点类型：</text>
+  <radio-group bindchange="onPlaceTypeChange">
+    <label class="radio-label">
+      <radio value="图书馆" checked="{{placeType === '图书馆'}}" />图书馆
+    </label>
+    <label class="radio-label">
+      <radio value="教学楼" checked="{{placeType === '教学楼'}}" />教学楼
+    </label>
+    <label class="radio-label">
+      <radio value="其他" checked="{{placeType === '其他'}}" />其他
+    </label>
+  </radio-group>
+</view>
+
+<!-- 校内其他地点输入框（只有校内+其他时才显示） -->
+<view class="form-item" wx:if="{{location === '校内' && placeType === '其他'}}">
+  <text class="label">具体地点：</text>
+  <input 
+    class="input" 
+    placeholder="请输入具体地点（如：某某教室）" 
+    bindinput="onOtherPlaceInput" 
+    value="{{otherPlace}}"
+  />
+</view>
+
+<!-- 校外附近学校输入框（只有校外时才显示） -->
+<view class="form-item" wx:if="{{location === '校外'}}">
+  <text class="label">具体地点：</text>
+  <input 
+    class="input" 
+    placeholder="请输入具体地点（如：某某自习室）" 
+    bindinput="onSchoolInput" 
+    value="{{school}}"
+  />
+</view>
+
+    <!-- 性别要求 -->
+    <view class="form-item">
+      <text class="label" style="position: relative; left: 0rpx; top: 70rpx">性别要求：</text>
+      <radio-group bindchange="onGenderChange" style="position: relative; left: 0rpx; top: 70rpx">
+        <label class="radio-label">
+          <radio value="女" checked="{{gender === '女'}}" />女
+        </label>
+        <label class="radio-label">
+          <radio value="男" checked="{{gender === '男'}}" />男
+        </label>
+        <label class="radio-label">
+          <radio value="不限" checked="{{gender === '不限'}}" />不限
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="label" style="position: relative; left: 0rpx; top: 98rpx">备注：</text>
+      <textarea style="position: relative; left: 0rpx; top: 104rpx; height: 235rpx; display: block; box-sizing: border-box" 
+        class="textarea" 
+        placeholder="选填（如：希望每天学习2小时）" 
+        bindinput="onRemarkInput" 
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="onSubmit" style="position: relative; left: 0rpx; top: 127rpx">提交</button>
+  </view>
+</view>

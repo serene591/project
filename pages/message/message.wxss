@@ -1,0 +1,471 @@
+/* pages/message/message.wxss */
+
+/* ========== 整体布局 ========== */
+/* 消息页面主容器 */
+.message-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* 撑满整个视口高度 */
+  background-color: #fafafa; /* 浅灰色背景，柔和护眼 */
+  padding-top: 20rpx; /* 顶部间距，避免贴边 */
+  box-sizing: border-box; /* 包含内边距，避免布局计算问题 */
+}
+
+/* ========== 搜索区域 ========== */
+/* 搜索栏容器 */
+.search-bar {
+  padding: 20rpx 30rpx; /* 内边距适中 */
+  background-color: #fff; /* 白色背景 */
+  border-radius: 40rpx; /* 大圆角，圆润美观 */
+  margin: 0 20rpx 20rpx; /* 左右边距20rpx，底部间距20rpx */
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05); /* 轻微阴影，增加层次感 */
+}
+
+/* 搜索输入框 */
+.search-input {
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  background-color: #f5f5f5; /* 浅灰色背景 */
+  border-radius: 40rpx; /* 与父容器圆角一致 */
+  padding: 16rpx 24rpx; /* 内边距 */
+}
+
+/* 搜索图标 */
+.search-icon {
+  font-size: 32rpx; /* 图标大小适中 */
+  color: #999; /* 浅灰色，不抢眼 */
+  margin-right: 16rpx; /* 与占位文本间距 */
+}
+
+/* 搜索占位文本 */
+.search-placeholder {
+  font-size: 28rpx; /* 字体大小适中 */
+  color: #999; /* 浅灰色提示文本 */
+}
+
+/* ========== 标签栏区域 ========== */
+/* 标签栏容器（聊天、系统通知、出行提醒） */
+.message-tabs {
+  display: flex;
+  justify-content: center; /* 标签居中显示 */
+  background-color: #fff; /* 白色背景 */
+  border-radius: 24rpx; /* 16rpx圆角，与消息框统一 */
+  margin: 0 20rpx 20rpx; /* 左右边距，底部间距 */
+  padding: 8rpx; /* 内边距紧凑 */
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08); /* 柔和阴影，增加层次 */
+}
+
+/* 单个标签项 */
+.tab-item {
+  flex: 1; /* 等分布局 */
+  text-align: center; /* 文字居中 */
+  padding: 12rpx 0; /* 上下内边距，紧凑 */
+  position: relative; /* 为红点定位做准备 */
+  font-size: 26rpx; /* 字体适中偏小，更精致 */
+  font-weight: 500; /* 中等字重，清晰可读 */
+  color: #333; /* 非激活状态用浅灰色 */
+  letter-spacing: 0.5rpx; /* 轻微字间距，增加精致感 */
+  transition: all 0.3s ease; /* 所有属性0.3秒平滑过渡 */
+}
+
+/* 激活状态的标签项 */
+.tab-item.active {
+  background-color: rgba(0, 122, 255, 0.1); /* 半透明白色背景 */
+  color: #007AFF; /* 品牌蓝色，突出激活状态 */
+  border-radius: 12rpx; /* 激活状态圆角 */
+  font-weight: 600; /* 激活状态字重加粗 */
+  box-shadow: 0 2rpx 6rpx rgba(0, 122, 255, 0.2); /* 激活状态阴影 */
+}
+
+/* ========== 优化后的红点样式（统一左上角 + 完美对齐） ========== */
+/* 标签栏红点（未读消息数）- 左上角，更右移 */
+.tab-badge {
+  position: absolute;
+  top: -8rpx; /* 上移8rpx，避免贴边 */
+  left: 4rpx; /* 从 -8rpx → 4rpx，更右移一点点 */
+  background-color: #ff7675; /* 柔和珊瑚粉，不刺眼 */
+  color: #fff; /* 白色文字，高对比度 */
+  font-size: 20rpx; /* 字体稍大，清晰易读 */
+  border-radius: 50%; /* 完美圆形 */
+  width: 36rpx; /* 固定宽度，比原来大 */
+  height: 36rpx; /* 固定高度，与宽度一致 */
+  line-height: 36rpx; /* 行高等于高度，垂直居中 */
+  text-align: center; /* 文字水平居中 */
+  font-weight: 500; /* 中等字重，不过分粗重 */
+  box-shadow: 0 3rpx 8rpx rgba(255, 118, 117, 0.4); /* 稍强阴影，增加立体感 */
+  z-index: 10; /* 确保在最上层显示 */
+  display: flex; /* 使用flex布局 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  min-width: 36rpx; /* 最小宽度，确保单数字也够宽 */
+  min-height: 36rpx; /* 最小高度，确保单数字也够高 */
+}
+
+/* ========== 消息列表区域 ========== */
+/* 消息列表滚动容器 */
+.message-list {
+  flex: 1; /* 占据剩余空间 */
+  padding: 0 20rpx; /* 左右内边距 */
+  box-sizing: border-box; /* 包含内边距 */
+}
+
+/* ========== 聊天消息卡片统一优化 ========== */
+.chat-item {
+  background-color: #fff;
+  border-radius: 24rpx; /* 与系统通知、出行提醒圆角一致 */
+  padding: 24rpx 32rpx; /* 内边距与系统通知、出行提醒一致 */
+  margin: 20rpx 20rpx 0; /* 上下左右间距与系统通知、出行提醒一致 */
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); /* 阴影与系统通知、出行提醒一致 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex; /* 保持原有布局 */
+  align-items: flex-start;
+}
+
+.chat-item:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.08);
+}
+
+/* 聊天头像容器（新增：为红点定位提供相对定位） */
+.chat-avatar-container {
+  position: relative; /* 为红点绝对定位提供基准 */
+  margin-right: 20rpx; /* 保持与原有头像的间距 */
+}
+
+/* 聊天头像 */
+.chat-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: #f5f5f5; /* 占位背景 */
+}
+
+/* 头像红点（与标签栏红点样式完全一致） */
+.avatar-badge {
+  position: absolute;
+  top: -8rpx; /* 与标签栏红点的top一致 */
+  left: 4rpx; /* 与标签栏红点的left一致 */
+  background-color: #ff7675; /* 柔和珊瑚粉，不刺眼 */
+  color: #fff; /* 白色文字，高对比度 */
+  font-size: 20rpx; /* 字体稍大，清晰易读 */
+  border-radius: 50%; /* 完美圆形 */
+  width: 36rpx; /* 固定宽度，比原来大 */
+  height: 36rpx; /* 固定高度，与宽度一致 */
+  line-height: 36rpx; /* 行高等于高度，垂直居中 */
+  text-align: center; /* 文字水平居中 */
+  font-weight: 500; /* 中等字重，不过分粗重 */
+  box-shadow: 0 3rpx 8rpx rgba(255, 118, 117, 0.4); /* 稍强阴影，增加立体感 */
+  z-index: 10; /* 确保在最上层显示 */
+  display: flex; /* 使用flex布局 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  min-width: 36rpx; /* 最小宽度，确保单数字也够宽 */
+  min-height: 36rpx; /* 最小高度，确保单数字也够高 */
+}
+
+/* 聊天内容区域 */
+.chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 聊天头部（名字+时间） */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.chat-name {
+  font-size: 33rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.chat-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 聊天预览（最后一条消息） */
+.chat-preview {
+  position: relative;
+  margin-bottom: 8rpx;
+}
+
+.chat-last-msg {
+  font-size: 32rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* 未读角标（与系统通知红点风格统一） */
+.unread-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background-color: #ff4d4f;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 16rpx;
+  min-width: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 聊天信息（路线+时间范围） */
+.chat-info {
+  display: flex;
+  gap: 20rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.chat-route, .chat-time-range {
+  display: flex;
+  align-items: center;
+}
+
+.chat-route::before {
+  margin-right: 4rpx;
+}
+
+.chat-time-range::before {
+  margin-right: 4rpx;
+}
+
+/* ========== 系统通知卡片整体优化 ========== */
+.notice-item {
+  background-color: #fff;
+  border-radius: 24rpx; /* 与出行提醒、聊天卡片圆角一致 */
+  padding: 24rpx 32rpx; /* 内边距与出行提醒一致 */
+  margin: 20rpx 20rpx 0; /* 上下左右间距与出行提醒一致 */
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); /* 阴影与出行提醒一致 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative; /* 用于红点定位 */
+}
+
+.notice-item:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.08);
+}
+
+/* 系统通知图标区域 */
+.notice-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+/* 不同通知类型的图标背景色 */
+.notice-icon.maintenance {
+  background-color: #fff1f0; /* 维护通知图标背景 */
+}
+
+.notice-icon.payment {
+  background-color: #f6ffed; /* 支付成功图标背景 */
+}
+
+.notice-icon.certification {
+  background-color: #e6f7ff; /* 认证通过图标背景 */
+}
+
+.notice-icon text {
+  font-size: 32rpx;
+}
+
+/* 系统通知内容区域 */
+.notice-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.notice-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.notice-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.notice-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+/* 支付成功卡片的红点（与聊天/出行提醒红点样式一致） */
+.notice-item.payment-success .notice-badge {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background-color: #ff4d4f;
+  color: #fff;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* 待处理标签删除（已移除） */
+
+/* ========== 出行提醒卡片整体优化 ========== */
+.alert-item {
+  background-color: #fff;
+  border-radius: 24rpx; /* 大圆角，柔和现代 */
+  padding: 24rpx 32rpx; /* 内边距舒适 */
+  margin: 20rpx 20rpx 0; /* 上下左右间距 */
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); /* 轻微阴影，提升层次 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alert-item:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.08);
+}
+
+/* 提醒图标区域 */
+.alert-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background-color: #f0f7ff; /* 淡蓝色背景 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.alert-icon text {
+  font-size: 32rpx;
+  color: #1890ff;
+}
+
+/* 提醒内容区域 */
+.alert-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.alert-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.alert-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.alert-desc {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.alert-details {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  font-size: 26rpx;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.detail-item text:first-child {
+  font-size: 28rpx;
+}
+
+/* ========== 操作按钮区域 — 核心修改 ========== */
+.alert-actions {
+  display: flex;
+  justify-content: center; /* 严格居中 */
+  gap: 24rpx; /* 按钮间距 */
+  margin-top: 16rpx;
+  padding: 0 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 操作按钮统一基础样式 */
+.action-btn {
+  width: 160rpx; /* 固定宽度，确保一致 */
+  height: 64rpx; /* 固定高度，视觉统一 */
+  line-height: 64rpx; /* 文字垂直居中 */
+  border-radius: 32rpx; /* 大圆角，柔和美观 */
+  font-size: 28rpx; /* 字体大小适中 */
+  font-weight: 500; /* 中等字重，清晰可读 */
+  border: none; /* 无边框 */
+  outline: none; /* 无轮廓线 */
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1); /* 轻微阴影，增加立体感 */
+  transition: all 0.2s ease; /* 平滑过渡 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 确认按钮样式优化 */
+.action-btn.confirm {
+  background-color: #1890ff; /* 蓝色背景 */
+  color: #fff; /* 白色文字 */
+}
+
+.action-btn.confirm:active {
+  background-color: #0c7cd5; /* 深一点的蓝色，点击反馈 */
+  transform: scale(0.98);
+}
+
+/* 取消按钮样式优化 */
+.action-btn.cancel {
+  background-color: #f5f5f5; /* 浅灰色背景 */
+  color: #666; /* 中灰色文字 */
+  border: 2rpx solid #e0e0e0; /* 添加细边框，区分确认按钮 */
+}
+
+.action-btn.cancel:active {
+  background-color: #ebebeb;
+  transform: scale(0.98);
+}
